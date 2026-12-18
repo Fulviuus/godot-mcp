@@ -15,6 +15,7 @@ import { log, setLogLevel } from './util/log.js';
 import { startHttpServer } from './http.js';
 import { registerProjectTools } from './tools/project.js';
 import { registerResourceTools } from './tools/resources.js';
+import { registerAssetSceneTools } from './tools/asset-scene.js';
 import { registerBuildTools } from './tools/build.js';
 import { registerRunTools } from './tools/run.js';
 import { registerEngineTools } from './tools/engine.js';
@@ -35,6 +36,7 @@ export function createServer(): McpServer {
 
   registerProjectTools(server);
   registerResourceTools(server);
+  registerAssetSceneTools(server);
   registerBuildTools(server);
   registerRunTools(server);
   registerEngineTools(server);
