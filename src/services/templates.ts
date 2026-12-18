@@ -263,9 +263,21 @@ func _reload(req: Dictionary) -> Dictionary:
 	var scripts = req.get("scripts", [])
 	if scripts is Array:
 		for path in scripts:
-			var res = ResourceLoader.load(str(path), "", ResourceLoader.CACHE_MODE_REPLACE)
-			if res is GDScript:
-				res.reload(true)
+			# Keep the resource held by live nodes. reload(true) compiles its
+			# in-memory source, which may still contain the previous file contents.
+			var res = ResourceLoader.load(str(path))
+			if not res is GDScript:
+				return {"ok": false, "error": "Cannot load GDScript: " + str(path)}
+			var source := FileAccess.get_file_as_string(str(path))
+			if FileAccess.get_open_error() != OK:
+				return {"ok": false, "error": "Cannot read script: " + str(path)}
+			var old_source: String = res.source_code
+			res.source_code = source
+			if res.reload(true) != OK:
+				res.source_code = old_source
+				if res.reload(true) != OK:
+					return {"ok": false, "error": "Reload and restore failed: " + str(path)}
+				return {"ok": false, "error": "Reload failed: " + str(path)}
 			reloaded.append(str(path))
 	if bool(req.get("reload_scene", false)):
 		get_tree().reload_current_scene()
