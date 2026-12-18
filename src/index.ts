@@ -19,6 +19,7 @@ import { registerBuildTools } from './tools/build.js';
 import { registerRunTools } from './tools/run.js';
 import { registerEngineTools } from './tools/engine.js';
 import { registerEditorTools } from './tools/editor.js';
+import { registerFramePreviewTools } from './tools/frame-preview.js';
 import { registerScreenshotTools } from './tools/screenshot.js';
 import { registerDocTools } from './tools/docs.js';
 import { registerAdvancedTools, shutdownAdvanced } from './tools/advanced.js';
@@ -39,6 +40,7 @@ export function createServer(): McpServer {
   registerRunTools(server);
   registerEngineTools(server);
   registerEditorTools(server);
+  registerFramePreviewTools(server);
   registerScreenshotTools(server);
   registerDocTools(server);
   // Vendored "full control" suite (149+ game_*/scene/editor tools). Set
