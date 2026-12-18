@@ -25,7 +25,7 @@ test('movie cancellation and nonzero start with audio', { skip: !process.env.GOD
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'test movie-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   t.after(stopMovies);
-  await fs.writeFile(path.join(root, 'project.godot'), 'config_version=5\n[display]\nwindow/size/viewport_width=320\nwindow/size/viewport_height=180\n');
+  await fs.writeFile(path.join(root, 'project.godot'), 'config_version=5\n[application]\nconfig/name="MCP-movie-export-test"\n[display]\nwindow/size/viewport_width=320\nwindow/size/viewport_height=180\n');
   await fs.writeFile(path.join(root, 'main.tscn'), '[gd_scene format=3]\n[node name="Main" type="Node2D"]\n');
   const start = () => startMovie(process.env.GODOT_RENDER_TEST_BIN, root, 'main.tscn', 24, 2, 8);
   const first = await start();

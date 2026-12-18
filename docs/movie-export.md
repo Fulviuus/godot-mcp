@@ -9,3 +9,5 @@ Run godot_build first. Use a trusted Godot 4 project with Movie Maker, a graphic
 One job runs at a time per process. The latest 32 statuses remain in memory. Jobs time out after five minutes and render up to 600 frames including preroll. Free space is estimated at 10 MiB per frame plus 512 MiB. High resolutions can require more space. Use a dedicated local server for trusted callers.
 
 Set GODOT_RENDER_TEST_BIN to an absolute Godot executable path to run the graphics integration test with FFmpeg and ffprobe on PATH.
+
+For offline use, set GODOT_BIN and supply a pinned version such as 4.8-stable to avoid the upstream latest-release lookup.
