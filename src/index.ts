@@ -16,6 +16,7 @@ import { startHttpServer } from './http.js';
 import { registerProjectTools } from './tools/project.js';
 import { registerResourceTools } from './tools/resources.js';
 import { registerBuildTools } from './tools/build.js';
+import { registerMovieExportTools, stopMovies } from './tools/movie-export.js';
 import { registerRunTools } from './tools/run.js';
 import { registerEngineTools } from './tools/engine.js';
 import { registerEditorTools } from './tools/editor.js';
@@ -36,6 +37,7 @@ export function createServer(): McpServer {
   registerProjectTools(server);
   registerResourceTools(server);
   registerBuildTools(server);
+  registerMovieExportTools(server);
   registerRunTools(server);
   registerEngineTools(server);
   registerEditorTools(server);
@@ -151,6 +153,7 @@ async function main(): Promise<void> {
     setTimeout(() => process.exit(0), 1500).unref();
     try {
       await runtime.killAll();
+      stopMovies();
       await shutdownAdvanced();
       if (httpServer) {
         // Force lingering keep-alive sockets closed so close() can complete.
