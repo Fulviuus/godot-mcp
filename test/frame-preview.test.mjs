@@ -13,7 +13,7 @@ test('preview rejects escaping or non-scene inputs before launching', async () =
 test('Movie Maker captures chosen frames and removes preroll', { skip: !process.env.GODOT_RENDER_TEST_BIN }, async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'test preview-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
-  await fs.writeFile(path.join(root, 'project.godot'), 'config_version=5\n[display]\nwindow/size/viewport_width=320\nwindow/size/viewport_height=180\n');
+  await fs.writeFile(path.join(root, 'project.godot'), 'config_version=5\n[application]\nconfig/name="MCP-frame-preview-test"\n[display]\nwindow/size/viewport_width=320\nwindow/size/viewport_height=180\n');
   await fs.writeFile(path.join(root, 'main.tscn'), '[gd_scene format=3]\n[node name="Main" type="Node2D"]\n');
   const result = await captureFrames(process.env.GODOT_RENDER_TEST_BIN, root, 'main.tscn', [3, 1, 3], 24);
   const dir = path.dirname(result.files[0].file);
