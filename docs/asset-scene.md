@@ -7,3 +7,5 @@ Use trusted Godot 4 projects only. Importing a project can run editor plugins an
 - Call godot_validate_scene with `{"scene":"res://main.tscn","scripts":["player.gd"],"frames":4}`. It imports resources, checks up to eight optional scripts and starts the scene headlessly for up to 120 frames with a 30-second runtime timeout. This catches startup errors, not visual regressions.
 
 Both tools accept project_root and version like godot_build. Allow time for initial editor provisioning and project import.
+
+For offline use, set GODOT_BIN and supply a pinned version such as 4.8-stable to avoid the upstream latest-release lookup.
